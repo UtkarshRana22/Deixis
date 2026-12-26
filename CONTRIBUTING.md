@@ -14,6 +14,8 @@ Each folder is a lane with its own `requirements.txt`, and some pins differ betw
 git clone https://github.com/<you>/Deixis && cd Deixis
 python3 -m venv .venv-data && .venv-data/bin/pip install -r data/requirements.txt
 python3 -m venv .venv-harness && .venv-harness/bin/pip install -r harness/requirements.txt
+python3 -m venv .venv-teacher && .venv-teacher/bin/pip install -r teacher/requirements.txt
+python3 -m venv .venv-bench && .venv-bench/bin/pip install -r bench/requirements.txt
 ```
 
 The demo is a Vite app:
@@ -31,8 +33,8 @@ Run the tests of every lane you touched. These run on a CPU without a model down
 ```sh
 .venv-data/bin/python -m pytest -q data/tests
 .venv-harness/bin/python -m pytest -q harness
-python3 -m pytest -q teacher/tests                  # teacher/requirements.txt
-python3 -m pytest -q bench/test_score.py bench/games/test_score_play.py  # bench/requirements.txt
+.venv-teacher/bin/python -m pytest -q teacher/tests
+.venv-bench/bin/python -m pytest -q bench/test_score.py bench/games/test_score_play.py
 (cd demo && pnpm test && pnpm build)
 ```
 
